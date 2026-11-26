@@ -12,7 +12,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#define VERSION "2.0.1"
+#define VERSION "2.0.2"
 
 struct tag
 {
@@ -135,7 +135,8 @@ static int convert_markdown(FILE* page, const char* style_path, const char* sign
 {
 	int ret = 0;
 
-	fputs("<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n", out);
+	// i hate this one actually
+	fputs("<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n", out);
 
 	if(title)
 		apply_title(title, out);
